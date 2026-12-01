@@ -9,8 +9,12 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 
+/**
+ * Inicializa los roles y los usuarios de ejemplo si todavía no existen.
+ */
 @Component
 public class UserRoleSeeder implements CommandLineRunner {
     @Autowired
@@ -19,51 +23,31 @@ public class UserRoleSeeder implements CommandLineRunner {
     @Autowired
     private IUserService us;
 
+    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+
     @Override
-    public void run(String... args) throws Exception {
-        //Creo Roles
+    public void run(String... args) {
+        // Roles
         if (!rs.existsRole("ROLE_USER")) rs.createRole(new Role("ROLE_USER"));
         if (!rs.existsRole("ROLE_COMERCIAL")) rs.createRole(new Role("ROLE_COMERCIAL"));
 
-        try{
-            //Usuarios Rol USER
-            Role userRole = rs.getRole("ROLE_USER");
+        Role userRole = rs.getRole("ROLE_USER");
+        Role comercialRole = rs.getRole("ROLE_COMERCIAL");
 
-            if(!us.existsByMovieFan("user")){
-                //Creo usuario/os
-                User user = new User(
-                        "user",
-                        new BCryptPasswordEncoder().encode("movieStore"),
-                        "user@moviestore.com",
-                        Arrays.asList(userRole));
-                us.createUser(user);
-            }
+        // Usuarios
+        createIfMissing("user", "supervisor1@moviestore.com", userRole);
+        createIfMissing("comercial1", "comercial1@moviestore.com", comercialRole);
+        createIfMissing("comercial2", "comercial2@moviestore.com", comercialRole);
+    }
 
-            //Usuarios Rol COMERCIAL
-            Role comercialRole = rs.getRole("ROLE_COMERCIAL");
-
-            if(!us.existsByMovieFan("comercial1")){
-                //Creo usuario/os
-                User comercial1 = new User(
-                        "comercial1",
-                        new BCryptPasswordEncoder().encode("movieStore"),
-                        "comercial1@moviestore.com",
-                        Arrays.asList(comercialRole));
-                us.createUser(comercial1);
-            }
-
-            if(!us.existsByMovieFan("comercial2")){
-                //Creo usuario/os
-                User comercial2 = new User(
-                        "comercial2",
-                        new BCryptPasswordEncoder().encode("movieStore"),
-                        "comercial2@moviestore.com",
-                        Arrays.asList(comercialRole));
-                us.createUser(comercial2);
-            }
-
-        }catch(Exception e){
-            System.out.println("Ese usuario ya estaba creado");
+    // Crea el usuario con la clave encriptada solo si no existe
+    private void createIfMissing(String movieFan, String email, Role role) {
+        if (!us.existsByMovieFan(movieFan)) {
+            us.createUser(new User(
+                    movieFan,
+                    encoder.encode("movieStore"),
+                    email,
+                    new ArrayList<>(List.of(role))));
         }
     }
 }

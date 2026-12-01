@@ -1,10 +1,7 @@
 package com.cifpcesarmanrique.MovieStore.models;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,20 +12,17 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    @NotNull(message = "Este campo no puede estar vacío")
-    @NotEmpty(message = "Este campo no puede estar en blanco")
+    @NotBlank(message = "Este campo no puede estar vacío")
     @Column(unique = true)
     private String movieFan;
 
-    @NotNull(message = "Este campo no puede estar vacío")
-    @NotEmpty(message = "Este campo no puede estar en blanco")
+    @NotBlank(message = "Este campo no puede estar vacío")
     @Email(message = "Este campo ha de ser un email válido")
     @Column(unique = true)
     private String email;
 
-    @NotNull(message = "Este campo no puede estar vacío")
-    @NotEmpty(message = "Este campo no puede estar en blanco")
-    @Size(min=5, message = "La clave ha de tener al menos 5 caracteres")
+    @NotBlank(message = "Este campo no puede estar vacío")
+    @Size(min = 5, message = "La clave ha de tener al menos 5 caracteres")
     private String password;
 
     @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)

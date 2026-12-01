@@ -6,6 +6,7 @@ import com.cifpcesarmanrique.MovieStore.models.User;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -22,6 +23,9 @@ public class AuthController {
     @Autowired
     private IRoleService rs;
 
+    @Autowired
+    private PasswordEncoder encoder;
+
     @GetMapping("/login")
     public String  login(){
         return "auth/login";
@@ -37,8 +41,7 @@ public class AuthController {
     @PostMapping("/registration")
     public String registration(
             @Valid @ModelAttribute("user") User user,
-            BindingResult bindingResult,
-            Model model) {
+            BindingResult bindingResult) {
 
         if (us.existsByMovieFan(user.getMovieFan())){
             bindingResult.rejectValue("movieFan", null,"Este usuario ya está registrado !!!");

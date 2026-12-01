@@ -13,6 +13,6 @@ public class SaleService implements ISaleService {
 
     @Override
     public Sale create(Sale sale) {
-        return new Sale();
+        return sr.save(sale);
     }
 }

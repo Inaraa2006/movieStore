@@ -11,35 +11,30 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity //para autenticar con roles
+@EnableMethodSecurity
 public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests((authz) -> authz
-                .requestMatchers("/", "/login", "/registration", "/logout", "/bootstrap/**").permitAll()
-                .anyRequest().authenticated()
-        );
+        http.authorizeHttpRequests(auth -> auth
+                .requestMatchers("/", "/login", "/registration", "/bootstrap/**").permitAll()
+                .anyRequest().authenticated());
 
         http.formLogin(form -> form
                 .loginPage("/login")
                 .loginProcessingUrl("/login")
                 .defaultSuccessUrl("/")
-                .permitAll()
-        );
+                .permitAll());
 
-        http.logout(form -> form
+        http.logout(logout -> logout
                 .logoutUrl("/logout")
-                .logoutSuccessUrl("/")
-        );
-
+                .logoutSuccessUrl("/login?logout"));
 
         return http.build();
     }
 
     @Bean
-    public static PasswordEncoder passwordEncoder(){
+    public static PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
-
 }

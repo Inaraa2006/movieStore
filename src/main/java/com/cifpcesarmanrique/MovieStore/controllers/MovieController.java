@@ -3,6 +3,7 @@ package com.cifpcesarmanrique.MovieStore.controllers;
 import com.cifpcesarmanrique.MovieStore.exceptions.MovieNotFoundException;
 import com.cifpcesarmanrique.MovieStore.interfaces.IMovieService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,7 +19,7 @@ public class MovieController {
         model.addAttribute("movies", ms.findAll());
         return "movies/index";
     }
-
+    @PreAuthorize("hasRole('COMERCIAL')")
     @GetMapping("/movies/{id}")
     public String detail(@PathVariable int id, Model model){
         try {
@@ -29,6 +30,4 @@ public class MovieController {
         }
         return "movies/details";
     }
-
-
 }

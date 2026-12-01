@@ -21,6 +21,6 @@ public class MovieService implements IMovieService {
 
     @Override
     public Movie getMovie(int id) throws MovieNotFoundException {
-        return mr.findById(id).orElseThrow(() -> new MovieNotFoundException("Movie not found"));
+        return mr.findById(id).orElseThrow(() -> new MovieNotFoundException("La película solicitada no existe"));
     }
 }

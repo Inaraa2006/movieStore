@@ -36,28 +36,21 @@ public class UserService implements IUserService, UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        User user = ur.findByEmail(username);
+        User user = ur.findByMovieFan(username);
 
         if(user == null){
             throw new UsernameNotFoundException("Usuario "+username+" no encontrado");
         }
 
-        List<Role> roles = user.getRoles();
         List<SimpleGrantedAuthority> authorities = new ArrayList<>();
-        roles.forEach(role -> {
+        user.getRoles().forEach(role -> {
             authorities.add(new SimpleGrantedAuthority(role.getName()));
         });
 
         return new org.springframework.security.core.userdetails.User(
                 user.getMovieFan(),
                 user.getPassword(),
-                true,
-                true,
-                true,
-                true,
                 authorities
         );
     }
-
-
 }
