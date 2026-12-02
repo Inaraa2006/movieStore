@@ -16,6 +16,7 @@
                     role="form"
                     th:action="@{/registration}"
                     th:object="${user}"
+                    novalidate
             >
                 <h1>Formulario de Registro</h1>
                 <div th:if="${param.success}">
@@ -26,19 +27,19 @@
                 <div class="mb-3">
                     <label class="form-label" for="movieFan">Nombre</label>
                     <input class="form-control" id="movieFan" th:field="*{movieFan}" type="text">
-                    <p class="text-danger" th:errors="*{movieFan}"
+                    <p class="fg-danger" th:errors="*{movieFan}"
                        th:if="${#fields.hasErrors('movieFan')}"></p>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="email">Email</label>
                     <input class="form-control" id="email" th:field="*{email}" type="email">
-                    <p class="text-danger" th:errors="*{email}"
+                    <p class="fg-danger" th:errors="*{email}"
                        th:if="${#fields.hasErrors('email')}"></p>
                 </div>
                 <div class="mb-3">
                     <label class="col-sm-2 col-form-label" for="password">Contraseña</label>
                     <input class="form-control" id="password" th:field="*{password}" type="password">
-                    <p class="text-danger" th:errors="*{password}"
+                    <p class="fg-danger" th:errors="*{password}"
                        th:if="${#fields.hasErrors('password')}"></p>
                 </div>
                 <div class="mb-3">
