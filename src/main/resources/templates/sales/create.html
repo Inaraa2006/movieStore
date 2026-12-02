@@ -19,8 +19,8 @@
                 <input class="form-control" id="units" type="number" th:field="*{units}">
                 <p class="text-danger" th:errors="*{units}" th:if="${#fields.hasErrors('units')}"></p>
             </div>
-            <button class="btn btn-primary" type="submit">Crear</button>
-            <a class="btn btn-secondary" th:href="@{/movies/{id}(id=${movie.id})}">Cancelar</a>
+            <button class="btn-solid theme-primary" type="submit">Crear</button>
+            <a class="btn-solid theme-secondary" th:href="@{/movies/{id}(id=${movie.id})}">Cancelar</a>
         </form>
     </div>
 </main>
