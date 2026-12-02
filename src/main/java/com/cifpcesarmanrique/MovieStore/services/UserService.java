@@ -34,6 +34,8 @@ public class UserService implements IUserService, UserDetailsService {
         return ur.existsUserByEmail(email);
     }
 
+
+    //para el login
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         User user = ur.findByMovieFan(username);
@@ -50,6 +52,10 @@ public class UserService implements IUserService, UserDetailsService {
         return new org.springframework.security.core.userdetails.User(
                 user.getMovieFan(),
                 user.getPassword(),
+                true,
+                true,
+                true,
+                true,
                 authorities
         );
     }

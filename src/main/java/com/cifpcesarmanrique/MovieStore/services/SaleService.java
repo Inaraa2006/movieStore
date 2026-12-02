@@ -15,4 +15,9 @@ public class SaleService implements ISaleService {
     public Sale create(Sale sale) {
         return sr.save(sale);
     }
+
+    @Override
+    public long count() {
+        return sr.count();
+    }
 }

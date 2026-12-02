@@ -11,28 +11,33 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity
+@EnableMethodSecurity // permite @PreAuthorize en los controladores
 public class SecurityConfig {
 
+    // Rutas públicas; las restricciones por rol se hacen en los controladores
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(auth -> auth
+        http.authorizeHttpRequests(authz -> authz
                 .requestMatchers("/", "/login", "/registration", "/bootstrap/**").permitAll()
-                .anyRequest().authenticated());
+                .anyRequest().authenticated()
+        );
 
         http.formLogin(form -> form
                 .loginPage("/login")
                 .loginProcessingUrl("/login")
                 .defaultSuccessUrl("/")
-                .permitAll());
+                .permitAll()
+        );
 
         http.logout(logout -> logout
                 .logoutUrl("/logout")
-                .logoutSuccessUrl("/login?logout"));
+                .logoutSuccessUrl("/login")
+        );
 
         return http.build();
     }
 
+    // Encriptador de claves BCrypt
     @Bean
     public static PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();

@@ -13,10 +13,10 @@ public class Sale {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    @NotNull(message = "Debes indicar las unidades")
+    @NotNull
     @Min(value = 1, message = "El número mínimo de unidades es 1")
     @Max(value = 5, message = "El número máximo de unidades es 5")
-    private Integer units;
+    private int units;
 
     private String comercial;
 
